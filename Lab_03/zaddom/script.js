@@ -17,6 +17,7 @@ const rotationSpeed = Math.PI * 2 * 2;
 
 function restartGame() {
     score = 0;
+    newRecordTimer = 0;
 
     pipes.length = 0;
 
@@ -66,8 +67,8 @@ function drawRestartButton() {
 }
 
 function getScores() {
-    lastScore =  Number(localStorage.getItem("LastScore") || 0);
-    highScores = JSON.parse(localStorage.getItem("HighScores") || "[]");
+    let lastScore =  Number(localStorage.getItem("LastScore") || 0);
+    let highScores = JSON.parse(localStorage.getItem("HighScores") || "[]");
     if (highScores.length == 0) {  
         highScores = [0, 0, 0, 0, 0];
     }
@@ -89,9 +90,6 @@ function saveScore(score) {
 
     return { lastScore, highScores: bestScores };
 }
-
-let highScores = [];
-let lastScore = 0;
 
 function die() {
     if (gameState !== "playing") {
